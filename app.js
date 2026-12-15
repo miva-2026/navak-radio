@@ -5,8 +5,20 @@ const statusText = document.getElementById('statusText');
 const canvas = document.getElementById('eqCanvas');
 const ctx = canvas.getContext('2d');
 
+// ثبت سرویس ورکر برای نصب اپلیکیشن روی گوشی
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+// لینک استریم کانال‌ها
+const streams = {
+    fa: 'https://navakmusic.ir',
+    en: 'https://navakmusic.ir'
+};
+
 let isPlaying = false;
 let currentLang = 'fa';
+let currentChannel = 'fa';
 
 const texts = {
     fa: {
@@ -17,8 +29,11 @@ const texts = {
         playing: 'در حال پخش زنده',
         stopped: 'متوقف شد',
         error: 'خطا در اتصال به استریم',
-        message: 'به رادیو نواک خوش آمدید • همراه لحظه‌های ناب شما',
-        footer: 'طراحی و توسعه توسط <span>MiVa</span>',
+        chFa: 'موزیک فارسی',
+        chEn: 'موزیک خارجی',
+        msgFa: 'پخش زنده موسیقی ایرانی • همراه لحظه‌های ناب شما',
+        msgEn: 'پخش زنده برترین موزیک‌های روز دنیا • Navak International',
+        footer: 'طراحی و توسعه توسط <span>MiVa</span> • تمامی حقوق محفوظ است © 2026',
         btnLabel: 'EN'
     },
     en: {
@@ -29,22 +44,52 @@ const texts = {
         playing: 'Live Streaming',
         stopped: 'Paused',
         error: 'Stream Connection Error',
-        message: 'Welcome to Navak Radio • Your Pure Music Companion',
-        footer: 'Crafted by <span>MiVa</span>',
+        chFa: 'Persian Music',
+        chEn: 'International',
+        msgFa: 'Live Persian Hits • Your Pure Music Companion',
+        msgEn: 'Live Global Hits • Navak International Channel',
+        footer: 'Crafted by <span>MiVa</span> • All Rights Reserved © 2026',
         btnLabel: 'فا'
     }
 };
 
-function toggleLanguage() {
-    currentLang = currentLang === 'fa' ? 'en' : 'fa';
+function updateTexts() {
     const t = texts[currentLang];
     document.documentElement.dir = t.dir;
     document.documentElement.lang = currentLang;
     document.getElementById('liveText').innerText = t.live;
-    document.getElementById('shortMessage').innerText = t.message;
+    document.getElementById('btnFa').innerText = t.chFa;
+    document.getElementById('btnEn').innerText = t.chEn;
+    document.getElementById('shortMessage').innerText = currentChannel === 'fa' ? t.msgFa : t.msgEn;
     document.getElementById('footerText').innerHTML = t.footer;
     document.getElementById('langBtn').innerText = t.btnLabel;
     statusText.innerText = isPlaying ? t.playing : t.ready;
+}
+
+function toggleLanguage() {
+    currentLang = currentLang === 'fa' ? 'en' : 'fa';
+    updateTexts();
+}
+
+function switchChannel(channel) {
+    if (currentChannel === channel) return;
+    currentChannel = channel;
+    
+    document.getElementById('btnFa').classList.toggle('active', channel === 'fa');
+    document.getElementById('btnEn').classList.toggle('active', channel === 'en');
+    
+    updateTexts();
+    audio.src = streams[channel];
+    
+    if (isPlaying) {
+        statusText.innerText = texts[currentLang].connecting;
+        audio.play().then(() => {
+            statusText.innerText = texts[currentLang].playing;
+            updateLockScreen();
+        }).catch(() => {
+            statusText.innerText = texts[currentLang].error;
+        });
+    }
 }
 
 function refreshApp() {
@@ -65,7 +110,7 @@ function drawEqualizer() {
         if (isPlaying) {
             const wave1 = Math.sin(Date.now() / 140 + i * 0.5);
             const wave2 = Math.cos(Date.now() / 90 + i * 0.8);
-            height = 6 + Math.abs(wave1 * wave2) * 38;
+            height = 6 + Math.abs(wave1 * wave2) * 34;
         }
 
         const gradient = ctx.createLinearGradient(0, canvas.height - height, 0, canvas.height);
@@ -110,7 +155,7 @@ function setVolume(val) {
 function updateLockScreen() {
     if ('mediaSession' in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
-            title: 'Navak Radio - Live',
+            title: currentChannel === 'fa' ? 'Navak Radio - Persian' : 'Navak Radio - International',
             artist: 'Navak Radio',
             album: 'Powered by MiVa'
         });
