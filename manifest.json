@@ -2,17 +2,18 @@
   "name": "Navak Radio",
   "short_name": "Navak Radio",
   "description": "پخش زنده رادیو نواک - Powered by MiVa",
-  "start_url": "./index.html",
+  "start_url": "https://navakmusic.ir",
+  "scope": "https://navakmusic.ir",
   "display": "standalone",
   "background_color": "#09090b",
   "theme_color": "#09090b",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "https://navakmusic.ir",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
