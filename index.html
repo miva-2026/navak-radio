@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Navak Radio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div class="header">
+        <div class="live-badge">
+            <div class="live-dot"></div>
+            <span id="liveText">پخش زنده</span>
+        </div>
+
+        <div class="top-controls">
+            <button class="icon-btn" onclick="toggleLanguage()" id="langBtn">EN</button>
+            <button class="icon-btn" onclick="refreshApp()" title="Refresh">↻</button>
+        </div>
+    </div>
+
+    <div class="player-card">
+        <div class="cover-art" id="coverArt">
+            <div class="cover-logo-text">NAVAK</div>
+            <div class="cover-sub">RADIO</div>
+        </div>
+
+        <div class="station-title">Navak Radio</div>
+        <div class="station-subtitle" id="statusText">آماده پخش</div>
+
+        <div class="ticker-box" id="shortMessage">
+            به رادیو نواک خوش آمدید • همراه لحظه‌های ناب شما
+        </div>
+
+        <canvas id="eqCanvas" class="equalizer-canvas" width="240" height="48"></canvas>
+
+        <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+
+        <div class="volume-box">
+            <span>🔈</span>
+            <input type="range" min="0" max="1" step="0.05" value="1" oninput="setVolume(this.value)">
+            <span>🔊</span>
+        </div>
+    </div>
+
+    <div class="footer" id="footerText">
+        طراحی و توسعه توسط <span>MiVa</span>
+    </div>
+
+    <audio id="radioStream" preload="none" src="https://navakmusic.ir"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
