@@ -12,21 +12,21 @@ if ('serviceWorker' in navigator) {
 }
 
 const baseHost = 'stream' + '.' + 'navakmusic' + '.' + 'ir';
-const streamUrl = 'https://' + baseHost + '/listen/radiomusic/radio.mp3';
-const apiUrl = 'https://' + baseHost + '/api/nowplaying/radiomusic';
+const stationEn = 'navak_international';
 
 const channelsConfig = {
     fa: {
-        stream: streamUrl,
-        api: apiUrl
+        stream: 'https://' + baseHost + '/listen/radiomusic/radio.mp3',
+        api: 'https://' + baseHost + '/api/nowplaying/radiomusic'
     },
     en: {
-        stream: streamUrl,
-        api: apiUrl
+        stream: 'https://' + baseHost + '/listen/' + stationEn + '/radio.mp3',
+        api: 'https://' + baseHost + '/api/nowplaying/' + stationEn
     }
 };
 
-audio.src = streamUrl;
+audio.src = channelsConfig.fa.stream;
+
 
 
 let isPlaying = false;
