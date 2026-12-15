@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#0a0a0a">
     <title>Navak Radio</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="apple-touch-icon" href="icon.svg">
@@ -35,16 +35,25 @@
         <div class="station-title">Navak Radio</div>
         <div class="station-subtitle" id="statusText">آماده پخش</div>
 
+        <!-- دکمه‌های انتخاب کانال با تیک -->
         <div class="channel-switcher">
-            <button class="channel-btn active" id="btnFa" onclick="switchChannel('fa')">موزیک فارسی</button>
+            <button class="channel-btn active" id="btnFa" onclick="switchChannel('fa')">✓ موزیک فارسی</button>
             <button class="channel-btn" id="btnEn" onclick="switchChannel('en')">موزیک خارجی</button>
         </div>
 
+        <!-- کادر پیام ثابت سایت -->
         <div class="ticker-box" id="shortMessage">
-            پخش زنده موسیقی ایرانی • همراه لحظه‌های ناب شما
+            رادیو نواک ، همراه لحظه‌های ناب شما
         </div>
 
-        <canvas id="eqCanvas" class="equalizer-canvas" width="240" height="44"></canvas>
+        <!-- نوار متحرک نام آهنگ و خواننده (حرکت به سمت چپ) -->
+        <div class="now-playing-box" id="nowPlayingBox">
+            <div class="marquee-track">
+                <span class="marquee-text" id="trackName">🎵 Navak Radio - Live Stream</span>
+            </div>
+        </div>
+
+        <canvas id="eqCanvas" class="equalizer-canvas" width="240" height="40"></canvas>
 
         <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
 
@@ -61,6 +70,6 @@
 
     <audio id="radioStream" preload="none" src="https://navakmusic.ir"></audio>
 
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=4"></script>
 </body>
 </html>
