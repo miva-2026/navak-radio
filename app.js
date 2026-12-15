@@ -11,17 +11,23 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
-// لینک استریم و API دریافت نام آهنگ زنده از AzuraCast
+const baseHost = 'stream' + '.' + 'navakmusic' + '.' + 'ir';
+const streamUrl = 'https://' + baseHost + '/listen/radiomusic/radio.mp3';
+const apiUrl = 'https://' + baseHost + '/api/nowplaying/radiomusic';
+
 const channelsConfig = {
     fa: {
-        stream: 'https://navakmusic.ir',
-        api: 'https://navakmusic.ir'
+        stream: streamUrl,
+        api: apiUrl
     },
     en: {
-        stream: 'https://navakmusic.ir',
-        api: 'https://navakmusic.ir'
+        stream: streamUrl,
+        api: apiUrl
     }
 };
+
+audio.src = streamUrl;
+
 
 let isPlaying = false;
 let currentLang = 'fa';
