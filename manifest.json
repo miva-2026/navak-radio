@@ -1,0 +1,10 @@
+{
+  "name": "Navak Radio",
+  "short_name": "Navak Radio",
+  "description": "پخش زنده رادیو نواک - Powered by MiVa",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "portrait"
+}
