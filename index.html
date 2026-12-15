@@ -7,8 +7,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#0a0a0a">
     <title>Navak Radio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
 
@@ -33,11 +35,16 @@
         <div class="station-title">Navak Radio</div>
         <div class="station-subtitle" id="statusText">آماده پخش</div>
 
-        <div class="ticker-box" id="shortMessage">
-            به رادیو نواک خوش آمدید • همراه لحظه‌های ناب شما
+        <div class="channel-switcher">
+            <button class="channel-btn active" id="btnFa" onclick="switchChannel('fa')">موزیک فارسی</button>
+            <button class="channel-btn" id="btnEn" onclick="switchChannel('en')">موزیک خارجی</button>
         </div>
 
-        <canvas id="eqCanvas" class="equalizer-canvas" width="240" height="48"></canvas>
+        <div class="ticker-box" id="shortMessage">
+            پخش زنده موسیقی ایرانی • همراه لحظه‌های ناب شما
+        </div>
+
+        <canvas id="eqCanvas" class="equalizer-canvas" width="240" height="44"></canvas>
 
         <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
 
@@ -48,12 +55,12 @@
         </div>
     </div>
 
-   <div class="footer" id="footerText">
+    <div class="footer" id="footerText">
         طراحی و توسعه توسط <span>MiVa</span> • تمامی حقوق محفوظ است © 2026
     </div>
 
     <audio id="radioStream" preload="none" src="https://navakmusic.ir"></audio>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=3"></script>
 </body>
 </html>
