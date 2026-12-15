@@ -195,6 +195,7 @@ body {
 }
 
 /* کادر متحرک نام آهنگ و خواننده (حرکت از راست به چپ) */
+/* کادر متحرک نام آهنگ و خواننده (لوپ پیوسته و بدون پرش) */
 .now-playing-box {
     width: 90%;
     background: rgba(212, 175, 55, 0.08);
@@ -214,7 +215,7 @@ body {
 .marquee-track {
     display: flex;
     width: max-content;
-    animation: scrollLeft 14s linear infinite;
+    animation: scrollLoop 16s linear infinite;
 }
 
 .marquee-text {
@@ -222,14 +223,14 @@ body {
     font-weight: 600;
     color: var(--gold-light);
     white-space: nowrap;
-    padding-left: 100%;
-    padding-right: 40px;
+    padding-right: 65px;
 }
 
-@keyframes scrollLeft {
+@keyframes scrollLoop {
     0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
+    100% { transform: translateX(-50%); }
 }
+
 
 .equalizer-canvas {
     width: 240px;
