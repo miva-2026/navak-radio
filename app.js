@@ -3,7 +3,6 @@ const playBtn = document.getElementById('playBtn');
 const coverArt = document.getElementById('coverArt');
 const statusText = document.getElementById('statusText');
 const nowPlayingBox = document.getElementById('nowPlayingBox');
-const trackNameEl = document.getElementById('trackName');
 const canvas = document.getElementById('eqCanvas');
 const ctx = canvas.getContext('2d');
 
@@ -27,8 +26,6 @@ const channelsConfig = {
 
 audio.src = channelsConfig.fa.stream;
 
-
-
 let isPlaying = false;
 let currentLang = 'fa';
 let currentChannel = 'fa';
@@ -47,7 +44,8 @@ const texts = {
         chEn: 'موزیک خارجی',
         message: 'رادیو نواک ، همراه لحظه‌های ناب شما',
         footer: 'طراحی و توسعه توسط <span>MiVa</span> • تمامی حقوق محفوظ است © 2026',
-        btnLabel: 'EN'
+        btnLabel: 'EN',
+        installBtn: '📲 دریافت اپ'
     },
     en: {
         dir: 'ltr',
@@ -61,7 +59,8 @@ const texts = {
         chEn: 'International',
         message: 'Navak Radio, Your Pure Music Companion',
         footer: 'Crafted by <span>MiVa</span> • All Rights Reserved © 2026',
-        btnLabel: 'فا'
+        btnLabel: 'فا',
+        installBtn: '📲 Get App'
     }
 };
 
@@ -76,6 +75,8 @@ function updateTexts() {
     document.getElementById('shortMessage').innerText = t.message;
     document.getElementById('footerText').innerHTML = t.footer;
     document.getElementById('langBtn').innerText = t.btnLabel;
+    const instEl = document.getElementById('installBtn');
+    if (instEl) instEl.innerText = t.installBtn;
     statusText.innerText = isPlaying ? t.playing : t.ready;
 }
 
@@ -105,7 +106,6 @@ function switchChannel(channel) {
     }
 }
 
-// دریافت خودکار نام آهنگ و خواننده در حال پخش از AzuraCast
 async function fetchNowPlaying() {
     if (!isPlaying) return;
     try {
@@ -200,5 +200,42 @@ function updateLockScreen(title, artist) {
             artist: artist,
             album: 'Navak Radio • Powered by MiVa'
         });
+    }
+}
+
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+});
+
+function openAppModal() {
+    const isEn = currentLang === 'en';
+    document.getElementById('modalTitle').innerText = isEn ? 'Get Navak Radio App' : 'دریافت اپلیکیشن رادیو نواک';
+    document.getElementById('modalSub').innerText = isEn ? 'Choose your preferred version:' : 'نسخه مناسب دستگاه خود را انتخاب کنید:';
+    document.getElementById('apkBtn').innerText = isEn ? '🤖 Download Android App (APK)' : '🤖 دانلود مستقیم نسخه اندروید (APK)';
+    document.getElementById('pwaBtn').innerText = isEn ? '🍏 Install on iPhone / Browser (PWA)' : '🍏 نصب سریع روی آیفون و مرورگر (PWA)';
+    document.getElementById('closeModalBtn').innerText = isEn ? 'Close' : 'بستن';
+    document.getElementById('appModal').classList.add('open');
+}
+
+function closeAppModal(e, force) {
+    if (force || e.target.id === 'appModal') {
+        document.getElementById('appModal').classList.remove('open');
+    }
+}
+
+function installPWA() {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+    } else {
+        const isEn = currentLang === 'en';
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isEn) {
+            alert(isIOS ? 'Tap the Share button below and select "Add to Home Screen".' : 'Open browser menu (⋮) and select "Install App".');
+        } else {
+            alert(isIOS ? 'در پایین صفحه دکمه Share را بزنید و گزینه Add to Home Screen را انتخاب کنید.' : 'از منوی سه‌نقطه مرورگر گزینه «نصب برنامه / Install App» را بزنید.');
+        }
     }
 }
