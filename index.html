@@ -7,10 +7,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#0a0a0a">
     <title>Navak Radio</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=10">
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
 </head>
 <body>
 
@@ -21,6 +21,7 @@
         </div>
 
         <div class="top-controls">
+            <button class="icon-btn install-btn" onclick="openAppModal()" id="installBtn">📲 دریافت اپ</button>
             <button class="icon-btn" onclick="toggleLanguage()" id="langBtn">EN</button>
             <button class="icon-btn" onclick="refreshApp()" title="Refresh">↻</button>
         </div>
@@ -31,29 +32,24 @@
             <img src="icon.png" alt="Navak Radio" style="width: 100%; height: 100%; object-fit: cover;">
         </div>
 
-
         <div class="station-title">Navak Radio</div>
         <div class="station-subtitle" id="statusText">آماده پخش</div>
 
-        <!-- دکمه‌های انتخاب کانال با تیک -->
         <div class="channel-switcher">
             <button class="channel-btn active" id="btnFa" onclick="switchChannel('fa')">✓ موزیک فارسی</button>
             <button class="channel-btn" id="btnEn" onclick="switchChannel('en')">موزیک خارجی</button>
         </div>
 
-        <!-- کادر پیام ثابت سایت -->
         <div class="ticker-box" id="shortMessage">
             رادیو نواک ، همراه لحظه‌های ناب شما
         </div>
 
-        <!-- نوار متحرک نام آهنگ و خواننده (حرکت به سمت چپ) -->
-              <div class="now-playing-box" id="nowPlayingBox">
+        <div class="now-playing-box" id="nowPlayingBox">
             <div class="marquee-track">
                 <span class="marquee-text" id="trackName1">🎵 Navak Radio - Live Stream</span>
                 <span class="marquee-text" id="trackName2">🎵 Navak Radio - Live Stream</span>
             </div>
         </div>
-
 
         <canvas id="eqCanvas" class="equalizer-canvas" width="240" height="40"></canvas>
 
@@ -70,8 +66,26 @@
         طراحی و توسعه توسط <span>MiVa</span> • تمامی حقوق محفوظ است © 2026
     </div>
 
+    <!-- پنجره دانلود و نصب اپلیکیشن -->
+    <div class="modal-overlay" id="appModal" onclick="closeAppModal(event)">
+        <div class="modal-card">
+            <div class="modal-title" id="modalTitle">دریافت اپلیکیشن رادیو نواک</div>
+            <div class="modal-sub" id="modalSub">نسخه مناسب دستگاه خود را انتخاب کنید:</div>
+            
+            <a href="NavakRadio.apk" download class="modal-action-btn primary-gold" id="apkBtn">
+                🤖 دانلود مستقیم نسخه اندروید (APK)
+            </a>
+            
+            <button onclick="installPWA()" class="modal-action-btn secondary-gold" id="pwaBtn">
+                🍏 نصب سریع روی آیفون و مرورگر (PWA)
+            </button>
+            
+            <button onclick="closeAppModal(event, true)" class="modal-close-btn" id="closeModalBtn">بستن</button>
+        </div>
+    </div>
+
     <audio id="radioStream" preload="none"></audio>
 
-    <script src="app.js?v=9"></script>
+    <script src="app.js?v=10"></script>
 </body>
 </html>
