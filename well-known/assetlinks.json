@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "ir.navakmusic.twa",
+        "sha256_cert_fingerprints": ["43:66:11:CD:6E:89:6B:85:CF:0F:71:F1:AF:64:F1:EE:89:56:09:4A:4C:76:65:F4:6A:34:73:DF:89:4B:DE:0F"]
+      }
+    }]
