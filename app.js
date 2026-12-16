@@ -113,11 +113,18 @@ async function fetchNowPlaying() {
         const data = await res.json();
         const song = data?.now_playing?.song;
         if (song && song.text) {
-            trackNameEl.innerText = `🎵 ${song.text}`;
+            const titleStr = `🎵 ${song.text}`;
+            const t1 = document.getElementById('trackName1');
+            const t2 = document.getElementById('trackName2');
+            if (t1) t1.innerText = titleStr;
+            if (t2) t2.innerText = titleStr;
             updateLockScreen(song.title || song.text, song.artist || 'Navak Radio');
         }
     } catch (e) {
-        trackNameEl.innerText = '🎵 Navak Radio - Live Broadcast';
+        const t1 = document.getElementById('trackName1');
+        const t2 = document.getElementById('trackName2');
+        if (t1) t1.innerText = '🎵 Navak Radio - Live Broadcast';
+        if (t2) t2.innerText = '🎵 Navak Radio - Live Broadcast';
     }
 }
 
