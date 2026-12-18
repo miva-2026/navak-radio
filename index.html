@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#0a0a0a">
     <title>Navak Radio</title>
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="apple-touch-icon" href="icon.png">
@@ -40,6 +40,12 @@
             <button class="channel-btn" id="btnEn" onclick="switchChannel('en')">موزیک خارجی</button>
         </div>
 
+        <div class="quality-switcher">
+            <span class="quality-label" id="qualityLabel">کیفیت پخش:</span>
+            <button class="quality-btn active" id="qHigh" onclick="switchQuality('high')">بالا</button>
+            <button class="quality-btn" id="qLow" onclick="switchQuality('low')">پایین</button>
+        </div>
+
         <div class="ticker-box" id="shortMessage">
             رادیو نواک ، همراه لحظه‌های ناب شما
         </div>
@@ -49,6 +55,10 @@
                 <span class="marquee-text" id="trackName1">🎵 Navak Radio - Live Stream</span>
                 <span class="marquee-text" id="trackName2">🎵 Navak Radio - Live Stream</span>
             </div>
+        </div>
+
+        <div class="next-song-box" id="nextSongBox">
+            <span id="nextSongLabel">بعدی:</span> <span id="nextSongName">...</span>
         </div>
 
         <canvas id="eqCanvas" class="equalizer-canvas" width="240" height="40"></canvas>
@@ -62,30 +72,58 @@
         </div>
     </div>
 
-    <div class="footer" id="footerText">
-        طراحی و توسعه توسط <span>MiVa</span> • تمامی حقوق محفوظ است © 2026
+    <div class="bottom-section">
+        <div class="bottom-actions">
+            <button class="icon-btn bottom-btn" id="sleepBtn" onclick="handleSleepClick()">🌙 تایمر خواب</button>
+            <button class="icon-btn bottom-btn" id="shareBtn" onclick="openShareModal()">📤 اشتراک‌گذاری</button>
+        </div>
+        <div class="footer" id="footerText">
+            طراحی و توسعه توسط <span>MiVa</span> • تمامی حقوق محفوظ است © 2026
+        </div>
     </div>
 
     <!-- پنجره دانلود و نصب اپلیکیشن -->
-    <div class="modal-overlay" id="appModal" onclick="closeAppModal(event)">
+    <div class="modal-overlay" id="appModal" onclick="closeModal('appModal', event)">
         <div class="modal-card">
             <div class="modal-title" id="modalTitle">دریافت اپلیکیشن رادیو نواک</div>
             <div class="modal-sub" id="modalSub">نسخه مناسب دستگاه خود را انتخاب کنید:</div>
-            
             <a href="Navak Radio.apk" download class="modal-action-btn primary-gold" id="apkBtn">
                 🤖 دانلود مستقیم نسخه اندروید (APK)
             </a>
-            
             <button onclick="installPWA()" class="modal-action-btn secondary-gold" id="pwaBtn">
                 🍏 نصب سریع روی آیفون و مرورگر (PWA)
             </button>
-            
-            <button onclick="closeAppModal(event, true)" class="modal-close-btn" id="closeModalBtn">بستن</button>
+            <button onclick="closeModal('appModal', event, true)" class="modal-close-btn" id="closeModalBtn">بستن</button>
+        </div>
+    </div>
+
+    <!-- پنجره تایمر خواب -->
+    <div class="modal-overlay" id="sleepModal" onclick="closeModal('sleepModal', event)">
+        <div class="modal-card">
+            <div class="modal-title" id="sleepModalTitle">تایمر خواب هوشمند</div>
+            <div class="modal-sub" id="sleepModalSub">پخش رادیو پس از زمان انتخابی متوقف می‌شود:</div>
+            <button onclick="setSleepTimer(15)" class="modal-action-btn secondary-gold" id="sleep15">۱۵ دقیقه</button>
+            <button onclick="setSleepTimer(30)" class="modal-action-btn secondary-gold" id="sleep30">۳۰ دقیقه</button>
+            <button onclick="setSleepTimer(60)" class="modal-action-btn secondary-gold" id="sleep60">۶۰ دقیقه</button>
+            <button onclick="closeModal('sleepModal', event, true)" class="modal-close-btn" id="closeSleepBtn">بستن</button>
+        </div>
+    </div>
+
+    <!-- پنجره اشتراک‌گذاری -->
+    <div class="modal-overlay" id="shareModal" onclick="closeModal('shareModal', event)">
+        <div class="modal-card">
+            <div class="modal-title" id="shareModalTitle">اشتراک‌گذاری رادیو نواک</div>
+            <div class="modal-sub" id="shareModalSub">رادیو نواک را به دوستان خود معرفی کنید:</div>
+            <button onclick="shareTo('telegram')" class="modal-action-btn primary-gold" id="shTelegram">✈️ ارسال در تلگرام</button>
+            <button onclick="shareTo('whatsapp')" class="modal-action-btn secondary-gold" id="shWhatsapp">💬 ارسال در واتساپ</button>
+            <button onclick="shareTo('instagram')" class="modal-action-btn secondary-gold" id="shInstagram">📸 اشتراک در اینستاگرام (کپی لینک)</button>
+            <button onclick="shareTo('sms')" class="modal-action-btn secondary-gold" id="shSms">📩 ارسال با پیامک (SMS)</button>
+            <button onclick="closeModal('shareModal', event, true)" class="modal-close-btn" id="closeShareBtn">بستن</button>
         </div>
     </div>
 
     <audio id="radioStream" preload="none"></audio>
 
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=11"></script>
 </body>
 </html>
