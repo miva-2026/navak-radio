@@ -353,13 +353,13 @@ function shareTo(platform) {
     if (platform === 'telegram') {
         window.open('https://' + 't.me/share/url?url=' + encUrl + '&text=' + encMsg, '_blank');
     } else if (platform === 'whatsapp') {
-        window.open('https://' + 'https://whatsapp.com' + encMsg, '_blank');
+        window.open('https://' + 'api.whatsapp' + '.com/send?text=' + encMsg, '_blank');
     } else if (platform === 'sms') {
         window.location.href = 'sms:?body=' + encMsg;
     } else if (platform === 'instagram') {
         navigator.clipboard.writeText(msg).then(() => {
             alert(currentLang === 'en' ? 'Link copied! Opening Instagram...' : 'لینک و متن دعوت کپی شد! در حال باز کردن اینستاگرام...');
-            window.open('https://' + 'https://instagram.com', '_blank');
+            window.open('https://' + 'www.instagram' + '.com/', '_blank');
         });
     }
 }
